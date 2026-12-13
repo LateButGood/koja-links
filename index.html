@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@koja_trade 추천템</title>
+<meta name="description" content="@koja_trade 영상에서 소개한 제품 모음. IT·가전, 여행, 건강·수면, 홈·생활.">
+<meta name="theme-color" content="#111318">
+<meta property="og:title" content="@koja_trade 추천템">
+<meta property="og:description" content="영상에서 소개한 제품 모음">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#15171c;
+    --sub:#6b7280;
+    --line:#e6e8ec;
+    --accent:#ff5a1f;
+    --accent-ink:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+  header{
+    padding:28px 0 6px;
+    background:linear-gradient(180deg,#ffffff 0%,var(--bg) 100%);
+  }
+  h1{
+    margin:0 0 6px;
+    font-size:24px;
+    line-height:1.25;
+    letter-spacing:-.02em;
+    font-weight:800;
+  }
+  h1 .at{color:var(--accent)}
+  .lead{margin:0;color:var(--sub);font-size:14.5px}
+  nav.chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:16px 0 4px;
+    margin:0 -16px;
+    padding-left:16px;
+    padding-right:16px;
+    scrollbar-width:none;
+  }
+  nav.chips::-webkit-scrollbar{display:none}
+  nav.chips a{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    height:40px;
+    padding:0 16px;
+    border-radius:999px;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+  }
+  nav.chips a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+  section{padding-top:22px;scroll-margin-top:12px}
+  h2{
+    margin:0 0 12px;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+  }
+  h2 span.count{font-size:12.5px;font-weight:600;color:var(--sub)}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    margin-bottom:12px;
+    box-shadow:0 1px 2px rgba(16,18,24,.04);
+  }
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .thumb{
+    flex:0 0 88px;
+    width:88px;height:88px;
+    border-radius:12px;
+    background:#f1f2f5;
+    border:1px solid #eef0f3;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{min-width:0;flex:1 1 auto}
+  .name{
+    margin:0 0 4px;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.35;
+    letter-spacing:-.01em;
+  }
+  .price{
+    margin:0 0 4px;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .price small{font-size:12.5px;font-weight:600;color:var(--sub);margin-left:4px}
+  .desc{margin:0;font-size:13.5px;color:var(--sub);line-height:1.5}
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:52px;
+    margin-top:12px;
+    padding:12px 16px;
+    border-radius:12px;
+    background:var(--accent);
+    color:var(--accent-ink);
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    text-decoration:none;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:#111318;color:#fff}
+  .tag{
+    display:inline-block;
+    margin-top:8px;
+    font-size:11.5px;
+    font-weight:700;
+    color:#8a5a00;
+    background:#fff4d6;
+    border-radius:6px;
+    padding:3px 7px;
+  }
+  footer{
+    margin-top:30px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    color:var(--sub);
+    font-size:12px;
+    line-height:1.6;
+  }
+  footer p{margin:0 0 6px}
+  footer strong{color:#4b5563}
+  @media (min-width:640px){
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .grid .card{margin-bottom:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1><span class="at">@koja_trade</span> 추천템</h1>
+    <p class="lead">영상에서 소개한 제품 모음 · 눌러서 바로 확인</p>
+    <nav class="chips" aria-label="카테고리">
+      <a href="#it">IT·가전</a>
+      <a href="#travel">여행</a>
+      <a href="#health">건강·수면</a>
+      <a href="#home">홈·생활</a>
+    </nav>
+  </header>
+
+  <section id="it">
+    <h2>IT·가전 <span class="count">6</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/cybopal.png" alt="CyboPal ONE 로봇팔 모니터" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">CyboPal ONE — 6축 로봇팔 27인치 4K 모니터</p>
+            <p class="price">2,980,000원</p>
+            <p class="desc">화면이 움직임을 따라오는 로봇암 모니터. 촬영·재택 작업 화면으로.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrqo9qW5hk" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/xreal-one-pro.png" alt="XREAL 원 프로 AR 글래스" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">엑스리얼 원 프로 AR글래스 M</p>
+            <p class="price">848,000원</p>
+            <p class="desc">폰·노트북에 연결하면 눈앞에 대형 화면. 기내·호텔 영화용.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrRAlAxV4S" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/xreal-air2-pro.png" alt="XREAL Air 2 Pro" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">XREAL Air 2 Pro</p>
+            <p class="price">591,100원</p>
+            <p class="desc">같은 방식의 AR 안경을 더 낮은 가격에. 가성비 쪽 모델.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrRBUGsy4G" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/tactsuit-pro.png" alt="bHaptics TactSuit Pro 햅틱 조끼" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">bHaptics TactSuit Pro (32모터 조끼)</p>
+            <p class="price">1,237,200원</p>
+            <p class="desc">게임 총격·타격을 몸으로 느끼는 진동 조끼. 조끼 단품.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrQ30xksMK" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/bhaptics-fps-bundle.png" alt="bHaptics FPS 번들" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">bHaptics FPS 번들 (택트수트 + 팔 토시)</p>
+            <p class="price">1,654,500원</p>
+            <p class="desc">조끼에 팔 토시까지 붙인 FPS 게임 풀 구성.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrQ5dNLk4G" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="meta">
+            <p class="name">이븐 리얼리티스 G2 AI 글래스</p>
+            <p class="price">929,660원<small>쿠폰가 기준</small></p>
+            <p class="desc">글로벌버전. 관부가세 포함 쿠폰가로 올라온 AI 안경.</p>
+          </div>
+        </div>
+        <a class="btn secondary" href="https://3ha.in/r/1064809" target="_blank" rel="noopener nofollow sponsored">상품 보기</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="travel">
+    <h2>여행 <span class="count">4</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/eyemask.png" alt="기내용 수면 안대 세트" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">기내용 여행 수면 세트 (암막 안대 + 고정 밴드)</p>
+            <p class="price">28,900원</p>
+            <p class="desc">머리·상체를 받쳐 주는 일체형. 장거리 비행 목 꺾임 방지.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrqtAfqLYa" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="meta">
+            <p class="name">군산 숙소 할인 쿠폰팩 (7~13%)</p>
+            <p class="price">최대 5만 원<small>12/31까지</small></p>
+            <p class="desc">국내 숙소 예약 전에 먼저 받아 두면 좋은 할인 쿠폰팩.</p>
+          </div>
+        </div>
+        <a class="btn secondary" href="https://3ha.in/r/1065034" target="_blank" rel="noopener nofollow sponsored">쿠폰 받기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="meta">
+            <p class="name">에이본 호텔 군산</p>
+            <p class="price">군산 여행 숙소</p>
+            <p class="desc">가족·모임 쪽으로 넓게 쓰기 좋은 편.</p>
+          </div>
+        </div>
+        <a class="btn secondary" href="https://3ha.in/r/1065035" target="_blank" rel="noopener nofollow sponsored">숙소 할인 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="meta">
+            <p class="name">라마다 바이 윈덤 군산</p>
+            <p class="price">군산 여행 숙소</p>
+            <p class="desc">시내권에서 움직이기 편한 쪽. 가족 여행용.</p>
+          </div>
+        </div>
+        <a class="btn secondary" href="https://3ha.in/r/1065039" target="_blank" rel="noopener nofollow sponsored">숙소 할인 보기</a>
+      </article>
+
+      <article class="card">
+        <div class="row">
+          <div class="meta">
+            <p class="name">군산 그란 호텔</p>
+            <p class="price">군산 여행 숙소</p>
+            <p class="desc">커플·연인 여행으로 많이 찾는 쪽.</p>
+          </div>
+        </div>
+        <a class="btn secondary" href="https://3ha.in/r/1065042" target="_blank" rel="noopener nofollow sponsored">숙소 할인 보기</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="health">
+    <h2>건강·수면 <span class="count">1</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/gaba.png" alt="글리코 GABA 초콜릿" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">글리코 GABA for Sleep 초콜릿 (50g)</p>
+            <p class="price">13,370원</p>
+            <p class="desc">GABA 들어간 수면용 초콜릿. 자기 전 한 조각.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrqyOtjHs4" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="home">
+    <h2>홈·생활 <span class="count">1</span></h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="row">
+          <div class="thumb"><img src="img/tub.png" alt="접이식 욕조" loading="lazy" width="88" height="88"></div>
+          <div class="meta">
+            <p class="name">UB 무조립 대형 접이식 욕조 + 배수호스</p>
+            <p class="price">49,800원<small>15% 할인</small></p>
+            <p class="desc">펴서 쓰고 접어서 세워 두는 대형 욕조. 집에서 반신욕·홈스파.</p>
+          </div>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jrqwgw6DUy" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기</a>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>안내</strong> 이 페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로, 링크를 통한 구매·예약 시 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>가격·재고·할인 조건은 판매처 기준이며, 시점에 따라 달라질 수 있습니다. 표시 가격은 2026년 12월 13일 확인 기준입니다.</p>
+    <p>© @koja_trade</p>
+  </footer>
+
+</div>
+</body>
+</html>
